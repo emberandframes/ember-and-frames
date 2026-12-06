@@ -27,7 +27,7 @@ window.EF = {
     { key: "products",    label: "Products",                  short: "Products",    href: "products.html",    live: true  },
     { key: "lifestyle",   label: "Lifestyle",                 short: "Lifestyle",   href: "lifestyle.html",   live: true  },
     { key: "events",      label: "Events",                    short: "Events",      href: "events.html",      live: true  },
-    { key: "hospitality", label: "Hospitality",               short: "Hospitality", href: "hospitality.html", live: false }
+    { key: "hospitality", label: "Hospitality",               short: "Hospitality", href: "hospitality.html", live: true  }
   ],
 
   /* ---------- Shared: ABOUT ---------- */
@@ -674,14 +674,107 @@ window.EF = {
   },
 
   /* =====================================================================
-     COMING SOON pages. Teaser images optional. Add media arrays here
-     later (mirroring the live pages) and flip nav.live to true.
+     HOSPITALITY, filmstrip and collections
      ===================================================================== */
   hospitality: {
-    teasers: [
-      "assets/media/placeholders/hospitality-1.svg",
-      "assets/media/placeholders/hospitality-2.svg",
-      "assets/media/placeholders/hospitality-3.svg"
+    filmstrip: [
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07092.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC06921.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07108.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07104.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07051.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07068.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC06916.jpg",
+      "assets/media/hospitality/Photos/The%20Ivara/DSC07025.jpg"
+    ],
+    collections: [
+      {
+        title: "The Ivara",
+        brief: "The Ivara is a retreat in Barajaguli, 50 minutes from Calcutta, that began as the family's bagan bari and grew into three cottages and eight rooms. We went during Pujo as a brand collaboration. The brief we set ourselves was to show a city fresh from the loudest week of its year what a quiet weekend there feels like.",
+        vision: "We photographed the estate as a guest moves through it, from the reception and the shaded paths to the cottages on the pond and the rooms with their lamps lit. Then we filmed Aavrit's Bengali thali and the Chhau dancers who came for the Pujo night. The reels talk the way Calcutta talks, in Bengali words and postcards home.",
+        videos: [
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Pujo%20Was%20Loud.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Pujo%20Was%20Loud.jpg", alt: "Pujo Was Loud, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/How%20To%20Eat%20A%20Bengali%20Lunch.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/How%20To%20Eat%20A%20Bengali%20Lunch.jpg", alt: "How To Eat A Bengali Lunch, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Which%20Ivara%20Are%20You.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Which%20Ivara%20Are%20You.jpg", alt: "Which Ivara Are You, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Pick%20A%20Chair.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Pick%20A%20Chair.jpg", alt: "Pick A Chair, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/A%20Dictionary%20Of%20Pause.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/A%20Dictionary%20Of%20Pause.jpg", alt: "A Dictionary Of Pause, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Chhau%20Night.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Chhau%20Night.jpg", alt: "Chhau Night, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Aashchhe%20Bochhor.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Aashchhe%20Bochhor.jpg", alt: "Aashchhe Bochhor, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/A%20Day%20At%20The%20Ivara.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/A%20Day%20At%20The%20Ivara.jpg", alt: "A Day At The Ivara, a reel for The Ivara" },
+          { src: "assets/media/hospitality/Videos/The%20Ivara/Postcards%20From%20Barajaguli.mp4", poster: "assets/media/hospitality/Videos/The%20Ivara/Postcards%20From%20Barajaguli.jpg", alt: "Postcards From Barajaguli, a reel for The Ivara" }
+        ],
+        items: [
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07092.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06921.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07108.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07104.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07051.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07068.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06916.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07025.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07052.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06849.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07113.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06935.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06927.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06910.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07029.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06855.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06938.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07038.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07095.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07040.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07035.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07054.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07048.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07042.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06893.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07022.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07044.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06872.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07072.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07033.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06901.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07102.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06920.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07117.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06936.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06932-2.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07032.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06903.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06946.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06941.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07121.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07135.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07096.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06905.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06973.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07063.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07137.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07026.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07059.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07037.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07046.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07049.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07045.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07101.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07097.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07083.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06887-2.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07078.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07057.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07103-2.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07062.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07028.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07088.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07047.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06949.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07090.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC06929.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07024.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/The%20Ivara/DSC07031.jpg" }
+        ]
+      }
     ]
   },
   /* =====================================================================

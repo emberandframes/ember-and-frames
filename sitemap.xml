@@ -34,6 +34,10 @@
   </url>
   <url>
     <loc>https://emberandframes.com/hospitality.html</loc>
+    <image:image>
+      <image:loc>https://emberandframes.com/assets/media/hospitality/Photos/The%20Ivara/DSC07092.jpg</image:loc>
+      <image:title>Hospitality photography by Ember &amp; Frames</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://emberandframes.com/lifestyle.html</loc>
