@@ -12,6 +12,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://emberandframes.com/about.html</loc>
+    <image:image>
+      <image:loc>https://emberandframes.com/assets/media/about/abhipriya-de.jpg</image:loc>
+      <image:title>Abhipriya De, co-founder of Ember &amp; Frames</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://emberandframes.com/assets/media/about/shubham-srivastava.jpg</image:loc>
+      <image:title>Shubham Srivastava, co-founder of Ember &amp; Frames</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://emberandframes.com/fnb.html</loc>
     <image:image>
       <image:loc>https://emberandframes.com/assets/media/fnb/Light/Lunar%20Cafe/DSC03584.jpg</image:loc>

@@ -11,13 +11,14 @@ It is a plain static site. No build step, no framework, no dependencies. Open
 
 ```text
 ember-and-frames/
-  index.html            Home, with the industries grid
+  index.html            Home, with the industries grid and the services band
+  about.html            The studio: founders, how we work, promises, client roster
   fnb.html              F&B (live)
   interiors.html        Interiors & Architecture (live)
   products.html         Products (live)
   lifestyle.html        Lifestyle (live)
   events.html           Events (live)
-  hospitality.html      Coming soon
+  hospitality.html      Hospitality (live)
   404.html              Not-found page
   favicon.svg           Site mark
   robots.txt
@@ -35,13 +36,19 @@ ember-and-frames/
 
 The parts that repeat on every page (header, footer, about, contact, and the
 enquiry form) are injected by `site.js`, so they are written once and stay in
-sync. Each page's hero and section copy lives in that page's own HTML, because
+sync. The about part is the whole studio section on `about.html` and a short
+strip everywhere else (both founders' photographs, one line, a link to
+`about.html`); its copy, the founders, the promises and the client roster are
+`EF.about` in `data.js`. Each page's hero and section copy lives in that page's own HTML, because
 it is unique and good for search.
 
-The galleries are data driven. A container like
-`<div class="grid" data-gallery="fnb.fnbGalleries.ru"></div>` is filled at load
-from the matching array in `data.js`. To change the work on show, you edit the
-paths in `data.js` and nothing else.
+The galleries are data driven. Each of the six vertical pages has one
+`<div data-collections="events.collections"></div>`, filled at load from that
+list in `data.js` by one renderer in `site.js`: one tab per story, in list order,
+so the first entry is the tab that opens. To change the work on show, you edit
+`data.js` and nothing else. A new story goes at the front of its list with an
+`added: "YYYY-MM-DD"` date, newest first, and the stories already there keep
+their order; `skills/launch-qa/scripts/story-order.mjs` fails anything else.
 
 ## The enquiry form
 

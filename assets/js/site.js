@@ -69,7 +69,7 @@
         '<nav class="nav-links" aria-label="Primary">' +
           cats +
           '<span class="nav-divider" aria-hidden="true"></span>' +
-          '<a href="#about">About</a>' +
+          '<a href="about.html"' + (PAGE === "about" ? ' class="is-active" aria-current="page"' : "") + ">About</a>" +
           '<a href="#contact">Contact</a>' +
           '<a class="nav-pill" href="#enquire">Enquire</a>' +
         "</nav>" +
@@ -87,7 +87,7 @@
         '<span class="mm-label">Our Work</span>' +
         mobileLinks +
         '<span class="mm-label">Studio</span>' +
-        '<a href="#about">About</a>' +
+        '<a href="about.html">About</a>' +
         '<a href="#contact">Contact</a>' +
         '<a href="#enquire">Enquire</a>' +
       "</div>"
@@ -120,8 +120,10 @@
   /* =====================================================================
      SHARED SECTIONS
      ===================================================================== */
+  /* about.html gets the whole studio section; every other page gets the strip, which links there. */
   function buildAbout() {
     var a = EF.about; if (!a) return;
+    if (PAGE !== "about") { buildAboutStrip(a); return; }
     var steps = (a.process || []).map(function (p, i) {
       return (
         '<div class="reveal">' +
@@ -131,19 +133,62 @@
         "</div>"
       );
     }).join("");
+    /* The two founders, from EF.about.founders, between the studio copy and the process.
+       `photo` is optional: a 4:5 portrait, 1000 by 1250. Founder photographs carry no mark. */
+    /* "Co-founder" sits on its own line above the specialisms, so both role lines break in the
+       same place and the two bios start level (owner, 8 December 2026). */
+    function roleLines(role) {
+      var parts = String(role).split(" " + String.fromCharCode(183) + " ");
+      return parts.length === 2 ? '<span class="founder-role-lead">' + parts[0] + "</span>" + parts[1] : role;
+    }
+    var founders = (a.founders || []).map(function (f) {
+      var photo = f.photo ? '<img class="founder-photo" src="' + escAttr(f.photo) + '" alt="' + escAttr(f.name) +
+        '" width="1000" height="1250" loading="lazy" decoding="async">' : "";
+      return (
+        '<div class="founder reveal">' + photo +
+          '<div class="founder-name">' + f.name + "</div>" +
+          '<div class="founder-role">' + roleLines(f.role) + "</div>" +
+          '<p class="founder-bio">' + f.bio + "</p>" +
+        "</div>"
+      );
+    }).join("");
+    var pr = a.promise || {};
+    function li(list) { return (list || []).map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
+    /* Laid out as the pitch deck's promise slide (owner, 8 December 2026): the headline, a green
+       "We promise" list with ticks, a rust "We don't promise" list with crosses, and the note
+       centred under both. The marks are drawn in CSS and hidden from screen readers. */
+    var promise = pr.yes ? (
+      '<div class="promise">' +
+        '<h2 class="promise-title reveal">What we promise and what we don&rsquo;t.</h2>' +
+        '<div class="promise-cols">' +
+          '<div class="promise-col promise-col--yes reveal"><h3 class="promise-head">We promise</h3><ul>' + li(pr.yes) + "</ul></div>" +
+          '<div class="promise-col promise-col--no reveal"><h3 class="promise-head">We don&rsquo;t promise</h3><ul>' + li(pr.no) + "</ul></div>" +
+        "</div>" +
+        (pr.note ? '<p class="promise-note reveal">' + pr.note + "</p>" : "") +
+      "</div>") : "";
+    function roster(list) {
+      return (list || []).map(function (c) {
+        return '<div class="client-line reveal"><div class="client-line-name">' + c.line + "</div>" +
+          '<div class="client-names">' + c.names.join('<span class="dot" aria-hidden="true"> \u00B7 </span>') + "</div></div>";
+      }).join("");
+    }
+    var clients = roster(a.clients), collabs = roster(a.collabs);
     var about = h(
-      '<section class="about" id="about">' +
+      '<section class="about about--page" id="about">' +
         '<div class="about-inner">' +
           '<div class="about-head reveal">' +
             '<span class="eyebrow">The Studio</span>' +
-            '<h2>' + a.heading + "</h2>" +
-            '<p class="about-lede">' + a.lede + "</p>" +
             '<p class="about-body">' + a.body + "</p>" +
           "</div>" +
+          (founders ? '<div class="founders" id="founders"><div class="process-head reveal"><span class="section-label">The founders</span></div>' +
+            '<div class="founders-grid">' + founders + "</div></div>" : "") +
           '<div class="process">' +
             '<div class="process-head reveal"><span class="section-label">How we work</span></div>' +
             '<div class="process-steps">' + steps + "</div>" +
           "</div>" +
+          promise +
+          (clients ? '<div class="clients"><div class="process-head reveal"><span class="section-label">The brands that trusted us with their story</span></div>' + clients + "</div>" : "") +
+          (collabs ? '<div class="clients clients--collab"><div class="process-head reveal"><span class="section-label">Collaborations</span></div>' + collabs + "</div>" : "") +
           '<div class="about-foot reveal">' +
             '<p class="about-foot-quote">\u201C' + a.footQuote + "\u201D</p>" +
             '<p class="about-foot-tag">' + a.footTag + "</p>" +
@@ -153,6 +198,26 @@
       "</section>"
     );
     mount("about", about);
+  }
+
+  /* The strip on every page but about.html: the founders' photographs, one line, a link. */
+  function buildAboutStrip(a) {
+    var photos = (a.founders || []).filter(function (f) { return f.photo; }).map(function (f) {
+      return '<img src="' + escAttr(f.photo) + '" alt="' + escAttr(f.name) + '" width="1000" height="1250" loading="lazy" decoding="async">';
+    }).join("");
+    var strip = h(
+      '<section class="about about--strip" id="about">' +
+        '<div class="about-strip reveal">' +
+          (photos ? '<div class="about-strip-photos">' + photos + "</div>" : "") +
+          '<div class="about-strip-text">' +
+            '<span class="eyebrow">The Studio</span>' +
+            '<p class="about-strip-line">' + (a.strip || "") + "</p>" +
+            '<a class="btn-ghost" href="about.html">About us</a>' +
+          "</div>" +
+        "</div>" +
+      "</section>"
+    );
+    mount("about", strip);
   }
 
   function buildServices() {
@@ -402,77 +467,57 @@
       }).join("");
     });
 
-    // Interiors projects (tabbed work grid, one tab per project)
-    each(qsa("[data-projects]"), function (host) {
-      var data = getByPath(EF, host.getAttribute("data-projects"));
-      if (!data || !data.projects) return;
-      var base = data.imgBase || "";
-      var scope = "tg" + (++TAB_UID);
-      var tabs = data.projects.map(function (p, i) {
-        return '<button class="tab' + (i === 0 ? " is-active" : "") + '" role="tab" id="' + scope + '-tab-p' + i +
-          '" aria-controls="' + scope + '-panel-p' + i + '" aria-selected="' + (i === 0 ? "true" : "false") +
-          '" data-tab="p' + i + '">' + p.title + "</button>";
-      }).join("");
-      var panels = data.projects.map(function (p, i) {
-        var space = (p.meta || []).join(" &middot; ");
-        if (p.role) space += (space ? " &middot; " : "") + p.role;
-        var photos = (p.photos || []).map(function (id, k) {
-          var src = base + id + ".jpg";
-          var alt = (p.captions && p.captions[k]) ? p.captions[k] : p.title;
-          return imageTile(src, alt);
-        }).join("");
-        return (
-          '<div class="tab-panel' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="' + scope + '-panel-p' + i +
-            '" aria-labelledby="' + scope + '-tab-p' + i + '" tabindex="0" data-panel="p' + i + '">' +
-            '<div class="brief reveal">' +
-              "<div><div class=\"brief-label\">The Space</div><div class=\"brief-text\">" + space + "</div></div>" +
-              "<div><div class=\"brief-label\">What We Did</div><div class=\"brief-text\">" + p.blurb + "</div></div>" +
-            "</div>" +
-            '<div class="grid">' + photos + "</div>" +
-          "</div>"
-        );
-      }).join("");
-      host.innerHTML = '<div class="tabgroup" data-tabscope><div class="tabs" role="tablist" aria-label="Projects">' + tabs + "</div>" + panels + "</div>";
-    });
-
-    // Events collections (tabbed work grid, one tab per collection)
+    /* Story tabs, one per brand, on all six vertical pages. Every page reads the same shape from
+       its `collections` list in data.js:
+         { title, added?, labels?, alt?, note?, brief?, vision?, items, videos?, reels? }
+         or, for a story with its own inner tabs, sections: [{ label, alt?, reels?, items }].
+       List order is tab order, so the first entry is the tab that opens. Stories added from
+       6 December 2026 carry an `added` date and go first, newest first; the launch sweep's
+       story-order gate fails anything else. */
     each(qsa("[data-collections]"), function (host) {
       var cols = getByPath(EF, host.getAttribute("data-collections")) || [];
       var scope = "tg" + (++TAB_UID);
+      function storyGrid(list, alt, reels) {
+        var tiles = (list || []).map(function (it) {
+          var a = entryAlt(it, alt);
+          return it.type === "video" ? videoTile(it.poster, it.src, a) : imageTile(entrySrc(it), a);
+        }).join("");
+        return '<div class="grid' + (reels ? " grid--reels" : "") + '">' + tiles + "</div>";
+      }
       var tabs = cols.map(function (c, i) {
         return '<button class="tab' + (i === 0 ? " is-active" : "") + '" role="tab" id="' + scope + '-tab-c' + i +
           '" aria-controls="' + scope + '-panel-c' + i + '" aria-selected="' + (i === 0 ? "true" : "false") +
           '" data-tab="c' + i + '">' + c.title + "</button>";
       }).join("");
       var panels = cols.map(function (c, i) {
-        var items = (c.items || []).map(function (it) {
-          var alt = it.alt || c.title;
-          if (it.type === "video") {
-            return videoTile(it.poster, it.src, alt);
-          }
-          return imageTile(it.src, alt);
-        }).join("");
+        var alt = c.alt || c.title;
+        var labels = c.labels || ["The Brief", "The Vision"];
         var note = c.note ? '<p class="brief-text reveal" style="max-width:640px;margin:0 auto 28px;text-align:center">' + c.note + "</p>" : "";
         var briefBlock = (c.brief || c.vision)
           ? '<div class="brief reveal">' +
-              (c.brief ? "<div><div class=\"brief-label\">The Brief</div><div class=\"brief-text\">" + c.brief + "</div></div>" : "") +
-              (c.vision ? "<div><div class=\"brief-label\">The Vision</div><div class=\"brief-text\">" + c.vision + "</div></div>" : "") +
+              (c.brief ? "<div><div class=\"brief-label\">" + labels[0] + "</div><div class=\"brief-text\">" + c.brief + "</div></div>" : "") +
+              (c.vision ? "<div><div class=\"brief-label\">" + labels[1] + "</div><div class=\"brief-text\">" + c.vision + "</div></div>" : "") +
             "</div>"
           : "";
-        var reels = (c.videos || []).map(function (v) {
-          return videoTile(v.poster, v.src, v.alt || c.title);
-        }).join("");
-        var mainGrid = '<div class="grid' + (c.reels ? " grid--reels" : "") + '">' + items + "</div>";
-        var body = reels
+        var sections = c.sections || ((c.videos && c.videos.length)
+          ? [{ label: "Photos", items: c.items, reels: c.reels },
+             { label: "Reels", reels: true, items: c.videos.map(function (v) {
+                 return { type: "video", src: v.src, poster: v.poster, alt: v.alt };
+               }) }]
+          : null);
+        var body = sections
           ? '<div class="tabgroup" data-tabscope>' +
               '<div class="subtabs">' +
-                '<button class="subtab is-active" data-tab="ph">Photos</button>' +
-                '<button class="subtab" data-tab="rl">Reels</button>' +
+                sections.map(function (s, k) {
+                  return '<button class="subtab' + (k === 0 ? " is-active" : "") + '" data-tab="s' + k + '">' + s.label + "</button>";
+                }).join("") +
               "</div>" +
-              '<div class="subpanel is-active" data-panel="ph">' + mainGrid + "</div>" +
-              '<div class="subpanel" data-panel="rl"><div class="grid grid--reels">' + reels + "</div></div>" +
+              sections.map(function (s, k) {
+                return '<div class="subpanel' + (k === 0 ? " is-active" : "") + '" data-panel="s' + k + '">' +
+                  storyGrid(s.items, s.alt || alt, s.reels) + "</div>";
+              }).join("") +
             "</div>"
-          : mainGrid;
+          : storyGrid(c.items, alt, c.reels);
         return (
           '<div class="tab-panel' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="' + scope + '-panel-c' + i +
             '" aria-labelledby="' + scope + '-tab-c' + i + '" tabindex="0" data-panel="c' + i + '">' +
@@ -534,6 +579,69 @@
       var ratio = (img && img.naturalWidth) ? (img.naturalHeight / img.naturalWidth) : MASONRY_RATIO;
       item.style.gridRowEnd = "span " + (Math.ceil(w * ratio) + MASONRY_GAP);
     }
+  }
+
+  /* =====================================================================
+     STRIPS: one line at every width (owner, 7 December)
+     A strip scales its type, tracking and gaps together (--fit) until the line fits. Where that
+     would take the type under 9px, it runs as a ticker instead: the items and a copy marked
+     aria-hidden, so a screen reader hears the list once. Under reduced motion the ticker stands
+     still and scrolls by hand.
+     ===================================================================== */
+  var STRIP_MIN_FIT = 9 / 11;
+  function stripWidth(s) {
+    var kids = Array.prototype.filter.call(s.children, function (k) { return k.offsetParent !== null; });
+    if (!kids.length) return 0;
+    return kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+  }
+  function fitStrips() {
+    each(qsa(".strip"), function (s) {
+      var track = s.querySelector(".strip-track");
+      if (track) {
+        each(qsa("[data-strip-copy]", track), function (c) { c.remove(); });
+        while (track.firstChild) s.insertBefore(track.firstChild, track);
+        track.remove();
+        s.classList.remove("is-ticker");
+        s.removeAttribute("tabindex");
+        s.removeAttribute("role");
+        s.removeAttribute("aria-label");
+      }
+      s.style.setProperty("--fit", "1");
+      var cs = getComputedStyle(s);
+      var room = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var need = stripWidth(s);
+      if (!need || need <= room) return;
+      var fit = (room / need) * 0.98;
+      if (fit >= STRIP_MIN_FIT) { s.style.setProperty("--fit", fit.toFixed(4)); return; }
+      track = document.createElement("div");
+      track.className = "strip-track";
+      while (s.firstChild) track.appendChild(s.firstChild);
+      // One pass of the line is the items, then a dot to close it; the track holds two passes.
+      var originals = Array.prototype.slice.call(track.children);
+      var dot = track.querySelector(".dot");
+      var pass = dot ? originals.concat([dot]) : originals;
+      var copy = function (k) {
+        var c = k.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.setAttribute("data-strip-copy", "");
+        return c;
+      };
+      if (dot) track.appendChild(copy(dot));
+      pass.forEach(function (k) { track.appendChild(copy(k)); });
+      s.appendChild(track);
+      s.classList.add("is-ticker");
+      s.style.setProperty("--strip-dur", Math.round(track.scrollWidth / 2 / 40) + "s");
+      if (prefersReduced()) {
+        s.setAttribute("tabindex", "0");
+        s.setAttribute("role", "region");
+        s.setAttribute("aria-label", "What we cover");
+      }
+    });
+  }
+  var stripTimer = null;
+  function scheduleStrips() {
+    window.clearTimeout(stripTimer);
+    stripTimer = window.setTimeout(fitStrips, 120);
   }
 
   var masonryScheduled = false;
@@ -969,7 +1077,9 @@
     }
 
     if (PAGE === "hospitality") {
-      var grain = teasers();
+      /* Film Grain Dissolve, chosen for Hospitality on its coming-soon teasers and carried onto the
+         live gallery the way the other pages carry theirs. Teasers keep it if the page goes back. */
+      var grain = tiles().concat(teasers());
       each(grain, function (el) { el.classList.add("grain"); fxOverlay(el, "noise"); });
       observeReplay(grain, addIn, rmIn);
       return;
@@ -1223,6 +1333,9 @@
     wireAnchors();
     wireOutboundContacts();
     window.addEventListener("resize", scheduleMasonry, { passive: true });
+    fitStrips();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStrips);
+    window.addEventListener("resize", scheduleStrips, { passive: true });
   }
 
   if (document.readyState === "loading") {
