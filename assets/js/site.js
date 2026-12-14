@@ -73,7 +73,7 @@
           '<a href="#contact">Contact</a>' +
           '<a class="nav-pill" href="#enquire">Enquire</a>' +
         "</nav>" +
-        '<button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
+        '<button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>' +
       "</header>"
     );
 
@@ -83,7 +83,7 @@
       return '<a href="' + n.href + '"' + active + ">" + n.label + soon + "</a>";
     }).join("");
     var mobile = h(
-      '<div class="mobile-menu">' +
+      '<div class="mobile-menu" id="mobile-menu">' +
         '<span class="mm-label">Our Work</span>' +
         mobileLinks +
         '<span class="mm-label">Studio</span>' +
@@ -100,12 +100,22 @@
     mobile.setAttribute("inert", "");
     mobile.setAttribute("aria-hidden", "true");
 
-    function setMenu(open) {
+    /* opening moves focus to the first link, so a keyboard reaches the menu (it sits at the end of the
+       page); Escape closes it and puts focus back on the button */
+    function setMenu(open, returnFocus) {
       BODY.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) { mobile.removeAttribute("inert"); mobile.setAttribute("aria-hidden", "false"); }
-      else { mobile.setAttribute("inert", ""); mobile.setAttribute("aria-hidden", "true"); }
+      if (open) {
+        mobile.removeAttribute("inert"); mobile.setAttribute("aria-hidden", "false");
+        var first = mobile.querySelector("a"); if (first) first.focus();
+      } else {
+        mobile.setAttribute("inert", ""); mobile.setAttribute("aria-hidden", "true");
+        if (returnFocus) burger.focus();
+      }
     }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && BODY.classList.contains("menu-open")) setMenu(false, true);
+    });
 
     /* interactions */
     var burger = header.querySelector(".hamburger");
@@ -177,18 +187,17 @@
       '<section class="about about--page" id="about">' +
         '<div class="about-inner">' +
           '<div class="about-head reveal">' +
-            '<span class="eyebrow">The Studio</span>' +
             '<p class="about-body">' + a.body + "</p>" +
           "</div>" +
-          (founders ? '<div class="founders" id="founders"><div class="process-head reveal"><span class="section-label">The founders</span></div>' +
+          (founders ? '<div class="founders" id="founders"><div class="process-head reveal"><h2 class="section-label">The founders</h2></div>' +
             '<div class="founders-grid">' + founders + "</div></div>" : "") +
           '<div class="process">' +
-            '<div class="process-head reveal"><span class="section-label">How we work</span></div>' +
+            '<div class="process-head reveal"><h2 class="section-label">How we work</h2></div>' +
             '<div class="process-steps">' + steps + "</div>" +
           "</div>" +
           promise +
-          (clients ? '<div class="clients"><div class="process-head reveal"><span class="section-label">The brands that trusted us with their story</span></div>' + clients + "</div>" : "") +
-          (collabs ? '<div class="clients clients--collab"><div class="process-head reveal"><span class="section-label">Collaborations</span></div>' + collabs + "</div>" : "") +
+          (clients ? '<div class="clients"><div class="process-head reveal"><h2 class="section-label">The brands that trusted us with their story</h2></div>' + clients + "</div>" : "") +
+          (collabs ? '<div class="clients clients--collab"><div class="process-head reveal"><h2 class="section-label">Collaborations</h2></div>' + collabs + "</div>" : "") +
           '<div class="about-foot reveal">' +
             '<p class="about-foot-quote">\u201C' + a.footQuote + "\u201D</p>" +
             '<p class="about-foot-tag">' + a.footTag + "</p>" +
@@ -210,7 +219,6 @@
         '<div class="about-strip reveal">' +
           (photos ? '<div class="about-strip-photos">' + photos + "</div>" : "") +
           '<div class="about-strip-text">' +
-            '<span class="eyebrow">The Studio</span>' +
             '<p class="about-strip-line">' + (a.strip || "") + "</p>" +
             '<a class="btn-ghost" href="about.html">About us</a>' +
           "</div>" +
@@ -225,7 +233,6 @@
     var items = (s.items || []).map(function (it, i) {
       return (
         '<div class="service-item reveal">' +
-          '<div class="service-num">' + (i + 1 < 10 ? "0" : "") + (i + 1) + "</div>" +
           "<div>" +
             '<div class="service-name">' + it.name + "</div>" +
             '<div class="service-desc">' + it.desc + "</div>" +
@@ -236,7 +243,6 @@
     var section = h(
       '<section class="services">' +
         '<div class="reveal">' +
-          '<span class="eyebrow">' + (s.eyebrow || "What We Offer") + "</span>" +
           "<h2>" + s.heading + "</h2>" +
           (s.note ? '<p class="services-note">' + s.note + "</p>" : "") +
         "</div>" +
@@ -255,7 +261,6 @@
     var contact = h(
       '<section class="contact" id="contact">' +
         '<div class="contact-head reveal">' +
-          '<span class="eyebrow">Contact</span>' +
           '<h2>' + c.heading + "</h2>" +
           "<p>" + c.sub + "</p>" +
         "</div>" +
@@ -297,7 +302,6 @@
     var form = h(
       '<section class="enquire" id="enquire">' +
         '<div class="enquire-head reveal">' +
-          '<span class="eyebrow">Enquire</span>' +
           '<h2>' + e.heading + "</h2>" +
           "<p>" + e.sub + "</p>" +
         "</div>" +

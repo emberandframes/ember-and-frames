@@ -89,13 +89,13 @@ window.EF = {
 
   /* ---------- Shared: CONTACT ---------- */
   contact: {
-    heading: 'Got a moment worth <em>keeping</em>?',
+    heading: 'Got a moment worth keeping?',
     sub: "Based in Hyderabad. Available for work across India and beyond."
   },
 
   /* ---------- Shared: ENQUIRE (merged pills from every portfolio) ---------- */
   enquire: {
-    heading: 'Send <em>a quick brief</em>',
+    heading: 'Send a quick brief',
     sub: "Tell us about your project in a few lines. We read every message and reply within two working days.",
     pills: [
       { label: "Food &amp; Beverage", key: "fnb" },
@@ -117,8 +117,7 @@ window.EF = {
   services: {
     /* The home page names the studio's services rather than a line's. */
     home: {
-      eyebrow: "What We Do",
-      heading: 'One studio from brief to <em>post</em>.',
+      heading: 'One studio from brief to post.',
       items: [
         { name: "Photography",             desc: "Original stills built around your brand, art-directed on set and delivered as a colour-graded library licensed to you." },
         { name: "Films &amp; Short-form Videos", desc: "Short-form videos, teasers and brand films made for how people actually watch, story first and cut for the platform they live on." },
@@ -128,8 +127,7 @@ window.EF = {
       ]
     },
     fnb: {
-      eyebrow: "What We Offer",
-      heading: 'From plate to <em>post</em>.',
+      heading: 'From plate to post.',
       note: "Full-day and monthly retainers. Packages tailored to the brief.",
       items: [
         { name: "Restaurants, Caf\u00e9s &amp; Bars", desc: "Complete visual library for restaurants, caf\u00e9s and bars: signature dishes, detail shots, ambience and the team in action." },
@@ -139,8 +137,7 @@ window.EF = {
       ]
     },
     interiors: {
-      eyebrow: "What We Offer",
-      heading: 'From room to <em>frame</em>.',
+      heading: 'From room to frame.',
       note: "Day rates and project pricing. Packages tailored to the space.",
       items: [
         { name: "Residential &amp; Show Flats",   desc: "Homes and show flats shot the way they are meant to be lived in, patient with the light." },
@@ -150,8 +147,7 @@ window.EF = {
       ]
     },
     events: {
-      eyebrow: "What We Offer",
-      heading: 'From first guest to final <em>frame</em>.',
+      heading: 'From first guest to final frame.',
       note: "Coverage by the day or the event. Photo, film, or both.",
       items: [
         { name: "Concerts &amp; Festivals",         desc: "Headline sets, festival stages and the crowds in front of them, shot from the pit to the back of the field." },
@@ -161,8 +157,7 @@ window.EF = {
       ]
     },
     hospitality: {
-      eyebrow: "What We Offer",
-      heading: 'From lobby to last <em>light</em>.',
+      heading: 'From lobby to last light.',
       note: "Property shoots by the day or the stay. Photo and film.",
       items: [
         { name: "Hotels &amp; Resorts",     desc: "Full property coverage, from the arrival to the view, shot with warmth and honest light." },
@@ -172,8 +167,7 @@ window.EF = {
       ]
     },
     lifestyle: {
-      eyebrow: "What We Offer",
-      heading: 'From candid to <em>campaign</em>.',
+      heading: 'From candid to campaign.',
       note: "Sessions and content days. Packages tailored to the brief.",
       items: [
         { name: "Brand Faces",          desc: "Founders, teams, and talent, shot warm and human, so a company photo still feels like the person." },
@@ -183,8 +177,7 @@ window.EF = {
       ]
     },
     products: {
-      eyebrow: "What We Offer",
-      heading: 'From shelf to <em>screen</em>.',
+      heading: 'From shelf to screen.',
       note: "Per-shoot and catalogue pricing. Packages tailored to the range.",
       items: [
         { name: "Packaging &amp; Products",     desc: "Clean, considered product shots that hold up on a shelf and on a screen." },
