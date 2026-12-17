@@ -233,6 +233,7 @@
     var items = (s.items || []).map(function (it, i) {
       return (
         '<div class="service-item reveal">' +
+          (it.photo ? '<img class="service-thumb" loading="lazy" decoding="async" width="72" height="90" src="' + escAttr(it.photo) + '" alt="">' : "") +
           "<div>" +
             '<div class="service-name">' + it.name + "</div>" +
             '<div class="service-desc">' + it.desc + "</div>" +
@@ -240,16 +241,32 @@
         "</div>"
       );
     }).join("");
+    /* Decorative: the rows already say what each service is, so the photographs carry empty alt text. */
+    var photos = (s.items || []).map(function (it) {
+      return it.photo ? '<img loading="lazy" decoding="async" width="680" height="850" src="' + escAttr(it.photo) + '" alt="">' : "";
+    }).join("");
     var section = h(
       '<section class="services">' +
-        '<div class="reveal">' +
+        '<div class="services-head reveal">' +
           "<h2>" + s.heading + "</h2>" +
           (s.note ? '<p class="services-note">' + s.note + "</p>" : "") +
+          (photos ? '<div class="service-photo">' + photos + "</div>" : "") +
         "</div>" +
         '<div class="services-list">' + items + "</div>" +
       "</section>"
     );
     mount("services", section);
+
+    /* The photograph follows the row under the pointer, or the row tapped on a wide touch screen. */
+    var rows = section.querySelectorAll(".service-item");
+    var shots = section.querySelectorAll(".service-photo img");
+    if (!rows.length || shots.length !== rows.length) return;
+    function show(i) {
+      each(rows, function (r, k) { r.classList.toggle("is-on", k === i); });
+      each(shots, function (p, k) { p.classList.toggle("is-on", k === i); });
+    }
+    each(rows, function (r, i) { r.addEventListener("pointerenter", function () { show(i); }); });
+    show(0);
   }
 
   function buildContact() {

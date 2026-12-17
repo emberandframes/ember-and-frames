@@ -21,10 +21,10 @@ body{font-family:var(--body);color:var(--charcoal);background:var(--paper);line-
 .cover .sub{font-family:var(--display);font-style:italic;font-size:20px;color:var(--ink-soft);margin-top:13px}
 .cover .intro{font-size:15px;color:var(--ink-soft);max-width:600px;margin-top:18px}
 .toolbar{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.btn{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.02em;padding:11px 20px;border-radius:30px;border:1.5px solid var(--terracotta);background:var(--terracotta);color:#fff;cursor:pointer;transition:all .15s}
-.btn.ghost{background:transparent;color:var(--label-ink)}
-.btn:hover{background:var(--label-ink);border-color:var(--label-ink);color:#fff}
-.btn.ghost:hover{background:var(--parchment);color:var(--label-ink)}
+.btn{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.02em;padding:11px 20px;border-radius:30px;border:1.5px solid var(--ember);background:var(--ember);color:var(--charcoal);cursor:pointer;transition:all .15s}
+.btn.ghost{background:transparent;color:var(--charcoal);border-color:var(--charcoal)}
+.btn:hover{background:var(--charcoal);border-color:var(--charcoal);color:var(--parchment)}
+.btn.ghost:hover{background:transparent;border-color:var(--label-ink);color:var(--label-ink)}
 section{padding:40px 0;border-bottom:1px solid var(--line)}
 .snum{font-size:12px;letter-spacing:.3em;color:var(--label-ink);font-weight:600;text-transform:uppercase;display:block;margin-bottom:10px}
 h2{font-family:var(--display);font-weight:600;font-size:clamp(25px,4vw,34px);line-height:1.05;margin-bottom:6px;letter-spacing:-.01em}
@@ -38,8 +38,8 @@ textarea{resize:vertical;min-height:80px;line-height:1.55}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pill-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .pill{font-family:var(--body);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:9px 18px;border:1px solid var(--line);border-radius:40px;background:#fff;color:rgba(42,42,37,.72);cursor:pointer;transition:all .18s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pill:hover{border-color:var(--ember);color:var(--ember)}
-.pill[aria-pressed="true"]{background:var(--charcoal);color:var(--paper);border-color:var(--charcoal)}
+.pill:hover{border-color:var(--label-ink);color:var(--label-ink)}
+.pill[aria-pressed="true"]{background:var(--ember);color:var(--charcoal);border-color:var(--ember)}
 .pill--cat::after{content:"+";margin-left:7px;font-size:12px;font-weight:600;opacity:.55}
 .pill--cat[aria-expanded="true"]::after{content:"\2013"}
 .subpill-wrap{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -302,7 +302,7 @@ It takes about ten minutes. There are no wrong answers.</p>
 <p>Client Onboarding Form · © <span data-year></span> Ember <span class="amp">&amp;</span> Frames</p>
 </div></footer>
 
-<script src="../../assets/js/ef-pixel.js?v=20261005" defer></script>
+<script src="../../assets/js/ef-pixel.js?v=20261216" defer></script>
 <script src="form.js" defer></script>
 </body>
 </html>

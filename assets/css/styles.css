@@ -104,17 +104,16 @@
   --off-white:  #F5EFE6;   /* parchment, page background */
   --warm:       #ECE0CE;   /* warm sand, contrast blocks: hero, contact, cards */
   --cream-soft: #FBF7F1;   /* lifted parchment, secondary surfaces */
-  --gold:       #C9A84C;   /* metallic accent, dividers and rules only */
   --charcoal:   #1E1E1E;   /* primary text and dark sections */
   --muted:      #6A635C;   /* slate ink, secondary text: 4.54:1 on warm sand, matching the documents */
-  --ember:      #C97B3A;   /* signature accent: ampersand, key CTAs, highlights */
+  --ember:      #C97B3A;   /* the primary brand amber: fills under charcoal type, text on charcoal, rules
+                              and shapes. Never small text on a light ground (2.88:1 on parchment). */
+  --amber-wash: #F0E1D1;   /* 12 per cent ember over parchment, the contact block. At 20 per cent the
+                              secondary text and labels on it drop under 4.5:1, so it goes no deeper. */
   --terracotta: #B05C3A;   /* warm secondary accent, and the focus ring */
   --light-ember:#D49A5E;   /* highlights, hovers, soft fills */
   --label-ink:  #945300;   /* deep amber, the AA-safe choice for small text on light */
-  --strip-band: #9E5234;   /* the terracotta band, the documents' terracotta ink, so the
-                              cream lettering on it clears AA at 4.73:1. Cream stays
-                              cream; lightening the text instead would have washed it
-                              out to white and lost the warmth. */
+  --strip-band: var(--ember); /* charcoal lettering on it measures 5.06:1 */
 
   /* The palette used to be olive green. When it moved to terracotta the hex changed
      but the variable name did not, so roughly thirty rules still say --olive and mean
@@ -123,8 +122,8 @@
      new rules; --olive stays only so old ones do not all have to be rewritten. */
   --olive: var(--terracotta);
 
-  --line:       rgba(201,168,76,0.18);
-  --line-strong:rgba(201,168,76,0.4);
+  --line:       rgba(201,123,58,0.22);
+  --line-strong:rgba(201,123,58,0.48);
 
   --display: 'Cormorant Garamond', 'Cormorant Fallback Garamond', 'Cormorant Fallback Palatino', 'Cormorant Fallback Times', Georgia, serif;
   --body: 'DM Sans', 'DM Sans Fallback Segoe', 'DM Sans Fallback Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -251,7 +250,7 @@ body.menu-open .hamburger span:nth-child(3) { transform: translateY(-8px) rotate
   padding: calc(var(--nav-h) + 30px) 40px 48px; overflow-y: auto;
 }
 body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
-.mobile-menu .mm-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin: 18px 0 4px; }
+.mobile-menu .mm-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--label-ink); margin: 18px 0 4px; }
 .mobile-menu a {
   font-family: var(--display); font-size: 26px; color: var(--charcoal); text-decoration: none; padding: 6px 0;
   display: inline-flex; align-items: center; gap: 12px;
@@ -267,8 +266,8 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   letter-spacing: 3.5px; text-transform: uppercase; text-decoration: none;
   padding: 15px 34px; border-radius: 40px; cursor: pointer; transition: all 0.22s;
 }
-.btn-primary { background: var(--charcoal); color: var(--off-white); border: 1px solid var(--charcoal); }
-.btn-primary:hover { background: var(--olive); border-color: var(--olive); }
+.btn-primary { background: var(--ember); color: var(--charcoal); border: 1px solid var(--ember); font-weight: 500; }
+.btn-primary:hover { background: var(--charcoal); color: var(--off-white); border-color: var(--charcoal); }
 .btn-ghost { background: transparent; color: var(--charcoal); border: 1px solid var(--charcoal); }
 .btn-ghost:hover { color: var(--olive); border-color: var(--olive); }
 
@@ -295,6 +294,8 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
 .hero h1 span { display: block; }
 /* The coloured second line is the home page's alone (owner, 14 December 2026). */
 body[data-page="home"] .hero h1 span { color: var(--olive); }
+/* The closing full stop is amber, the job the ampersand does in the wordmark. */
+.hero h1 .amber-stop { display: inline; color: var(--ember); }
 .hero-desc {
   font-family: var(--body); font-weight: 300; font-style: italic; font-size: 18px;
   color: var(--muted); line-height: 1.75; max-width: 460px; margin-bottom: 30px;
@@ -335,7 +336,7 @@ body[data-page="home"] .hero h1 span { color: var(--olive); }
   gap: calc(34px * var(--fit)); align-items: center; justify-content: center; flex-wrap: nowrap;
   overflow: hidden;
 }
-.strip span { font-size: calc(11px * var(--fit)); letter-spacing: calc(3.5px * var(--fit)); text-transform: uppercase; color: rgba(250,246,240,0.92); white-space: nowrap; }
+.strip span { font-size: calc(11px * var(--fit)); letter-spacing: calc(3.5px * var(--fit)); text-transform: uppercase; color: var(--charcoal); font-weight: 500; white-space: nowrap; }
 .strip.is-ticker { justify-content: flex-start; padding-left: 0; padding-right: 0; }
 .strip-track { display: flex; align-items: center; flex: none; animation: stripRun var(--strip-dur, 40s) linear infinite; }
 /* Margins rather than a gap, so the two copies are exactly half the track each and the loop has no jump. */
@@ -349,7 +350,7 @@ body[data-page="home"] .hero h1 span { color: var(--olive); }
 }
 /* Separator only. It is aria-hidden in the markup, so it carries no meaning and
    is not held to a text contrast ratio. */
-.strip .dot { color: var(--gold); font-size: 6px; }
+.strip .dot { color: var(--charcoal); font-size: 6px; }
 
 /* =====================================================================
    SECTION SCAFFOLD
@@ -359,6 +360,19 @@ body[data-page="home"] .hero h1 span { color: var(--olive); }
 .section--warm { background: var(--warm); }
 .section-head { margin-bottom: 40px; }
 .section-head.center { text-align: center; }
+
+/* Frame marks: viewfinder corners around a photograph or card. Drawn as shapes, so they carry no text. */
+.about-strip-photos, .contact-card { position: relative; }
+.about-strip-photos::before, .contact-card::before, .service-photo::before {
+  content: ''; position: absolute; inset: -12px; pointer-events: none;
+  --mark: linear-gradient(var(--ember), var(--ember));
+  background:
+    var(--mark) top left / 22px 2px,     var(--mark) top left / 2px 22px,
+    var(--mark) top right / 22px 2px,    var(--mark) top right / 2px 22px,
+    var(--mark) bottom left / 22px 2px,  var(--mark) bottom left / 2px 22px,
+    var(--mark) bottom right / 22px 2px, var(--mark) bottom right / 2px 22px;
+  background-repeat: no-repeat;
+}
 
 /* =====================================================================
    FILM STRIP (horizontal reel)
@@ -400,11 +414,30 @@ body[data-page="home"] .hero h1 span { color: var(--olive); }
 .service-item:hover { padding-left: 14px; }
 .service-name { font-family: var(--display); font-size: 24px; color: var(--off-white); }
 .service-desc { font-size: 13.5px; color: rgba(245,235,215,0.62); margin-top: 8px; line-height: 1.7; font-weight: 300; }
+/* One photograph per service. Beside the list on a wide screen, where it follows the row under the
+   pointer; a thumbnail in each row below 900px. Whichever is hidden is never downloaded, because the
+   images are lazy and sit inside display: none. */
+.services-head { align-self: stretch; }
+.service-photo { position: sticky; top: calc(var(--nav-h) + 40px); margin: 52px 0 12px 12px; max-width: 340px; aspect-ratio: 4 / 5; }
+.service-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s ease; }
+.service-photo img.is-on { opacity: 1; }
+.service-thumb { display: none; }
+@media (min-width: 901px) {
+  .service-name { transition: color 0.2s; }
+  .service-item.is-on { border-bottom-color: rgba(201,123,58,0.5); }
+  .service-item.is-on .service-name { color: var(--ember); }
+}
+@media (max-width: 900px) {
+  .service-photo { display: none; }
+  .service-item { grid-template-columns: 72px 1fr; gap: 16px; }
+  .service-thumb { display: block; width: 72px; aspect-ratio: 4 / 5; object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) { .service-photo img { transition: none; } }
 
 /* =====================================================================
    WORK TABS + GALLERY GRID
    ===================================================================== */
-.tabs { display: flex; gap: 0; justify-content: center; flex-wrap: wrap; border-bottom: 1px solid rgba(201,168,76,0.22); }
+.tabs { display: flex; gap: 0; justify-content: center; flex-wrap: wrap; border-bottom: 1px solid rgba(201,123,58,0.28); }
 .tab {
   padding: 14px 30px; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer;
   color: rgba(42,42,37,0.68); border-bottom: 2px solid transparent; margin-bottom: -1px;
@@ -412,8 +445,8 @@ body[data-page="home"] .hero h1 span { color: var(--olive); }
   transition: color 0.25s, border-color 0.25s;
 }
 .tab:hover { color: var(--olive); }
-.tab.is-active { color: var(--charcoal); border-bottom-color: var(--gold); }
-.subtabs { display: flex; gap: 0; justify-content: center; border-bottom: 1px solid rgba(201,168,76,0.15); margin-top: 4px; }
+.tab.is-active { color: var(--charcoal); border-bottom-color: var(--ember); }
+.subtabs { display: flex; gap: 0; justify-content: center; border-bottom: 1px solid rgba(201,123,58,0.2); margin-top: 4px; }
 .subtab {
   padding: 10px 26px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
   color: rgba(42,42,37,0.68); border-bottom: 2px solid transparent; margin-bottom: -1px;
@@ -477,11 +510,11 @@ img[data-lazy].loaded { opacity: 1; }
 }
 .industry img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; filter: brightness(0.82); }
 .industry:hover img { transform: scale(1.05); }
-.industry::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,28,24,0.7) 0%, rgba(30,28,24,0.05) 55%); }
+.industry::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,28,24,0.8) 0%, rgba(30,28,24,0.05) 55%); }
 .industry-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; z-index: 2; }
 .industry-name { font-family: var(--display); font-size: 27px; font-weight: 600; line-height: 1.05; }
 .industry-sub { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.82); margin-top: 8px; }
-.industry-cta { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 10px; color: var(--gold); display: inline-flex; align-items: center; gap: 7px; }
+.industry-cta { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; margin-top: 10px; color: var(--off-white); border-bottom: 2px solid var(--ember); padding-bottom: 3px; display: inline-flex; align-items: center; gap: 7px; }
 .industry .ribbon {
   position: absolute; top: 16px; right: 16px; z-index: 3; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
   background: rgba(250,245,238,0.92); color: var(--label-ink); padding: 5px 12px; border-radius: 30px; font-weight: 500;
@@ -531,7 +564,7 @@ img[data-lazy].loaded { opacity: 1; }
 .about-strip-line { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(19px, 2.2vw, 25px); line-height: 1.5; color: var(--charcoal); margin: 14px 0 24px; }
 @media (max-width: 680px) {
   .about-strip { grid-template-columns: 1fr; gap: 26px; text-align: center; }
-  .about-strip-photos { justify-content: center; }
+  .about-strip-photos { justify-content: center; width: fit-content; margin: 0 auto; }
   .about-strip-photos img { width: 120px; }
 }
 /* about.html: what we promise and what we don't, then the roster. */
@@ -575,12 +608,11 @@ img[data-lazy].loaded { opacity: 1; }
 /* =====================================================================
    CONTACT
    ===================================================================== */
-.contact { padding: 78px var(--pad-x); background: color-mix(in srgb, var(--warm) 55%, var(--cream-soft) 45%); text-align: center; }
-@supports not (background: color-mix(in srgb, red, blue)) { .contact { background: #F2E8D5; } }
+.contact { padding: 78px var(--pad-x); background: var(--amber-wash); text-align: center; }
 .contact-head { max-width: 720px; margin: 0 auto 42px; }
 .contact p { font-weight: 300; font-size: 16px; font-style: italic; color: rgba(42,42,37,0.78); margin-top: 10px; }
 .contact-card {
-  margin: 0 auto; padding: 34px 52px; border: 1px solid var(--line-strong);
+  margin: 0 auto; padding: 34px 52px;
   display: inline-grid; grid-template-columns: repeat(3, auto); gap: 26px 60px; text-align: left; justify-content: center;
 }
 .contact-item { display: flex; flex-direction: column; gap: 6px; }
@@ -593,7 +625,7 @@ img[data-lazy].loaded { opacity: 1; }
 /* =====================================================================
    ENQUIRE (form)
    ===================================================================== */
-.enquire { padding: 70px var(--pad-x) 84px; background: var(--warm); text-align: center; border-top: 1px solid var(--line-strong); }
+.enquire { padding: 70px var(--pad-x) 84px; background: var(--cream-soft); text-align: center; border-top: 1px solid var(--line-strong); }
 .enquire-head { max-width: 720px; margin: 0 auto 34px; }
 .enquire-head p { font-weight: 300; font-size: 16px; font-style: italic; color: rgba(42,42,37,0.78); margin-top: 10px; }
 .contact-form { max-width: 660px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; gap: 20px; }
@@ -615,7 +647,7 @@ img[data-lazy].loaded { opacity: 1; }
   color: rgba(42,42,37,0.72); cursor: pointer; transition: all 0.18s;
 }
 .pill:hover { border-color: var(--olive); color: var(--olive); }
-.pill[aria-pressed="true"] { background: var(--charcoal); color: var(--off-white); border-color: var(--charcoal); }
+.pill[aria-pressed="true"] { background: var(--ember); color: var(--charcoal); border-color: var(--ember); }
 .pill--cat::after { content: "+"; margin-left: 7px; font-size: 12px; font-weight: 600; opacity: 0.55; }
 .pill--cat[aria-expanded="true"]::after { content: "\2013"; }
 .subpill-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
@@ -627,8 +659,8 @@ body.motion-on .subpill-group:not([hidden]) { animation: subPop 0.26s ease both;
 @keyframes subPop { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
 .btn-form { font-family: var(--body); font-size: 11px; font-weight: 400; letter-spacing: 3.5px; text-transform: uppercase; padding: 15px 34px; border-radius: 40px; cursor: pointer; transition: all 0.22s; border: 1px solid var(--charcoal); }
-.btn-form.solid { background: var(--charcoal); color: var(--off-white); }
-.btn-form.solid:hover { background: var(--olive); border-color: var(--olive); }
+.btn-form.solid { background: var(--ember); color: var(--charcoal); border-color: var(--ember); font-weight: 500; }
+.btn-form.solid:hover { background: var(--charcoal); color: var(--off-white); border-color: var(--charcoal); }
 .btn-form.alt { background: transparent; color: var(--charcoal); }
 .btn-form.alt:hover { color: var(--olive); border-color: var(--olive); }
 .form-status { text-align: center; font-size: 13px; letter-spacing: 0.3px; color: var(--olive); min-height: 20px; margin-top: 4px; }
@@ -644,10 +676,17 @@ body.motion-on .subpill-group:not([hidden]) { animation: subPop 0.26s ease both;
 .footer .footer-wordmark { font-family: var(--display); font-size: 20px; letter-spacing: 0.01em; text-transform: none; font-weight: 400; color: var(--off-white); }
 .footer .footer-wordmark .brand-amp { font-size: 1em; letter-spacing: 0.01em; text-transform: none; color: var(--ember); font-style: italic; font-weight: 500; }
 .footer .footer-copy { font-size: 11px; letter-spacing: 2px; text-transform: none; color: rgba(245,235,215,0.6); font-weight: 300; }
-.footer .footer-tagline { justify-self: center; text-align: center; font-size: 11px; letter-spacing: 3px; color: var(--gold); white-space: nowrap; }
+.footer .footer-tagline { justify-self: center; text-align: center; font-size: 11px; letter-spacing: 3px; color: var(--ember); white-space: nowrap; }
 .footer [data-top] { justify-self: end; }
 .footer [data-consent] { grid-column: 1 / -1; justify-self: center; font-size: 11px; letter-spacing: 1.8px; padding: 5px 4px; min-height: 24px; color: rgba(245,235,215,0.55); }
-.footer a:hover { color: var(--gold); }
+.footer a:hover { color: var(--ember); }
+
+/* =====================================================================
+   FILM GRAIN (light grounds only, never over a photograph)
+   ===================================================================== */
+/* Half the specks darken and half lighten, so each ground stays within a level or so of its own colour. After the rules above,
+   because their background shorthand would clear it. */
+body, .section--cream, .section--warm, .coming, .about, .contact, .enquire { background-image: url(../media/grain.png); background-size: 160px 160px; }
 
 /* =====================================================================
    WHATSAPP FAB (added on all pages via site.js; desktop lifts above the

@@ -112,78 +112,79 @@ window.EF = {
   },
 
   /* ---------- Shared: SERVICES (rendered per page by data-page key) ----------
-     Same four-item format on every category page. Copy is tailored per
+     Same four-item format on every category page. `photo` is a 4:5 copy in
+     assets/media/services, cut to keep the corner mark. Copy is tailored per
      discipline; the layout, styling, and order stay identical. ---------- */
   services: {
     /* The home page names the studio's services rather than a line's. */
     home: {
       heading: 'One studio from brief to post.',
       items: [
-        { name: "Photography",             desc: "Original stills built around your brand, art-directed on set and delivered as a colour-graded library licensed to you." },
-        { name: "Films &amp; Short-form Videos", desc: "Short-form videos, teasers and brand films made for how people actually watch, story first and cut for the platform they live on." },
-        { name: "Social Media Management", desc: "We take the work we make and give it a home: grid, carousels, reels and stories, planned to a cadence that suits your brand." },
-        { name: "Branding",                desc: "Logo, wordmark, colour and type systems, and the guidelines that keep them consistent everywhere." },
-        { name: "Strategy",                desc: "Brand positioning, content direction and campaign planning, so every shoot and post ladders up to where the brand is headed." }
+        { name: "Photography",             desc: "Original stills built around your brand, art-directed on set and delivered as a colour-graded library licensed to you.", photo: "assets/media/services/home-photography.jpg" },
+        { name: "Films &amp; Short-form Videos", desc: "Short-form videos, teasers and brand films made for how people actually watch, story first and cut for the platform they live on.", photo: "assets/media/services/home-films.jpg" },
+        { name: "Social Media Management", desc: "We take the work we make and give it a home: grid, carousels, reels and stories, planned to a cadence that suits your brand.", photo: "assets/media/services/home-social-media.jpg" },
+        { name: "Branding",                desc: "Logo, wordmark, colour and type systems, and the guidelines that keep them consistent everywhere.", photo: "assets/media/services/home-branding.jpg" },
+        { name: "Strategy",                desc: "Brand positioning, content direction and campaign planning, so every shoot and post ladders up to where the brand is headed.", photo: "assets/media/services/home-strategy.jpg" }
       ]
     },
     fnb: {
       heading: 'From plate to post.',
       note: "Full-day and monthly retainers. Packages tailored to the brief.",
       items: [
-        { name: "Restaurants, Caf\u00e9s &amp; Bars", desc: "Complete visual library for restaurants, caf\u00e9s and bars: signature dishes, detail shots, ambience and the team in action." },
-        { name: "Brand &amp; Packaging",          desc: "Product photography with mood-driven styling for FMCG, gourmet and speciality food brands." },
-        { name: "Social Content",                desc: "Ongoing content for the brands we work with, paced to keep feeds consistent, fresh and on-brand." },
-        { name: "Editorial &amp; Cookbooks",     desc: "Long-form food stories and recipe photography with a proper narrative thread." }
+        { name: "Restaurants, Caf\u00e9s &amp; Bars", desc: "Complete visual library for restaurants, caf\u00e9s and bars: signature dishes, detail shots, ambience and the team in action.", photo: "assets/media/services/fnb-restaurants.jpg" },
+        { name: "Brand &amp; Packaging",          desc: "Product photography with mood-driven styling for FMCG, gourmet and speciality food brands.", photo: "assets/media/services/fnb-packaging.jpg" },
+        { name: "Social Content",                desc: "Ongoing content for the brands we work with, paced to keep feeds consistent, fresh and on-brand.", photo: "assets/media/services/fnb-social.jpg" },
+        { name: "Editorial &amp; Cookbooks",     desc: "Long-form food stories and recipe photography with a proper narrative thread.", photo: "assets/media/services/fnb-editorial.jpg" }
       ]
     },
     interiors: {
       heading: 'From room to frame.',
       note: "Day rates and project pricing. Packages tailored to the space.",
       items: [
-        { name: "Residential &amp; Show Flats",   desc: "Homes and show flats shot the way they are meant to be lived in, patient with the light." },
-        { name: "Retail &amp; Commercial Spaces", pill: "Retail &amp; Commercial", desc: "Luxury and boutique stores styled for the walk-in moment. Every space shot with the mood that turns a glance into a visit." },
-        { name: "Studios &amp; Workspaces",       desc: "Offices, studios, and creative spaces framed clean and honest about the materials." },
-        { name: "Architecture &amp; Developers",  desc: "Facades, structures, and detail work for teams who care about the craft." }
+        { name: "Residential &amp; Show Flats",   desc: "Homes and show flats shot the way they are meant to be lived in, patient with the light.", photo: "assets/media/services/interiors-residential.jpg" },
+        { name: "Retail &amp; Commercial Spaces", pill: "Retail &amp; Commercial", desc: "Luxury and boutique stores styled for the walk-in moment. Every space shot with the mood that turns a glance into a visit.", photo: "assets/media/services/interiors-commercial.jpg" },
+        { name: "Studios &amp; Workspaces",       desc: "Offices, studios, and creative spaces framed clean and honest about the materials.", photo: "assets/media/services/interiors-studios.jpg" },
+        { name: "Architecture &amp; Developers",  desc: "Facades, structures, and detail work for teams who care about the craft.", photo: "assets/media/services/interiors-architecture.jpg" }
       ]
     },
     events: {
       heading: 'From first guest to final frame.',
       note: "Coverage by the day or the event. Photo, film, or both.",
       items: [
-        { name: "Concerts &amp; Festivals",         desc: "Headline sets, festival stages and the crowds in front of them, shot from the pit to the back of the field." },
-        { name: "Brand &amp; Corporate Events",     desc: "Launches, activations, summits and conferences, captured with the polish stakeholders expect and the detail that keeps people watching the recap." },
-        { name: "Cultural &amp; Editorial Events",  desc: "Exhibitions, showcases, panels, and press previews, shot with the eye for detail that makes for a strong story afterward." },
-        { name: "Social &amp; Community Events",    desc: "Community gatherings, cultural moments, and shared experiences, framed with the warmth and energy that hold a room together." }
+        { name: "Concerts &amp; Festivals",         desc: "Headline sets, festival stages and the crowds in front of them, shot from the pit to the back of the field.", photo: "assets/media/services/events-concerts.jpg" },
+        { name: "Brand &amp; Corporate Events",     desc: "Launches, activations, summits and conferences, captured with the polish stakeholders expect and the detail that keeps people watching the recap.", photo: "assets/media/services/events-brand.jpg" },
+        { name: "Cultural &amp; Editorial Events",  desc: "Exhibitions, showcases, panels, and press previews, shot with the eye for detail that makes for a strong story afterward.", photo: "assets/media/services/events-cultural.jpg" },
+        { name: "Social &amp; Community Events",    desc: "Community gatherings, cultural moments, and shared experiences, framed with the warmth and energy that hold a room together.", photo: "assets/media/services/events-community.jpg" }
       ]
     },
     hospitality: {
       heading: 'From lobby to last light.',
       note: "Property shoots by the day or the stay. Photo and film.",
       items: [
-        { name: "Hotels &amp; Resorts",     desc: "Full property coverage, from the arrival to the view, shot with warmth and honest light." },
-        { name: "Boutique Stays, Retreats &amp; BnBs", pill: "Boutique Stays &amp; Retreats", desc: "Boutique stays, farm stays, eco retreats, wildlife lodges and BnBs, shot so a guest can picture the stay before they book." },
-        { name: "Dining on Property",       desc: "The restaurant, the bar and in-room dining, shot as part of a guest\u2019s day at the property." },
-        { name: "Amenities &amp; Experiences", desc: "Spas, pools and the events a property hosts for its guests, shot as guests live them." }
+        { name: "Hotels &amp; Resorts",     desc: "Full property coverage, from the arrival to the view, shot with warmth and honest light.", photo: "assets/media/services/hospitality-hotels.jpg" },
+        { name: "Boutique Stays, Retreats &amp; BnBs", pill: "Boutique Stays &amp; Retreats", desc: "Boutique stays, farm stays, eco retreats, wildlife lodges and BnBs, shot so a guest can picture the stay before they book.", photo: "assets/media/services/hospitality-boutique.jpg" },
+        { name: "Dining on Property",       desc: "The restaurant, the bar and in-room dining, shot as part of a guest\u2019s day at the property.", photo: "assets/media/services/hospitality-dining.jpg" },
+        { name: "Amenities &amp; Experiences", desc: "Spas, pools and the events a property hosts for its guests, shot as guests live them.", photo: "assets/media/services/hospitality-amenities.jpg" }
       ]
     },
     lifestyle: {
       heading: 'From candid to campaign.',
       note: "Sessions and content days. Packages tailored to the brief.",
       items: [
-        { name: "Brand Faces",          desc: "Founders, teams, and talent, shot warm and human, so a company photo still feels like the person." },
-        { name: "Product in Context",   desc: "Everyday objects and spaces styled and shot the way people live with them." },
-        { name: "Editorial",            desc: "Story-led shoots with a proper narrative thread, from first frame to last." },
-        { name: "World-Building",        desc: "Full scenes and settings styled from the ground up, so a brand's aesthetic reads as one cohesive story." }
+        { name: "Brand Faces",          desc: "Founders, teams, and talent, shot warm and human, so a company photo still feels like the person.", photo: "assets/media/services/lifestyle-brand-faces.jpg" },
+        { name: "Product in Context",   desc: "Everyday objects and spaces styled and shot the way people live with them.", photo: "assets/media/services/lifestyle-product-in-context.jpg" },
+        { name: "Editorial",            desc: "Story-led shoots with a proper narrative thread, from first frame to last.", photo: "assets/media/services/lifestyle-editorial.jpg" },
+        { name: "World-Building",        desc: "Full scenes and settings styled from the ground up, so a brand's aesthetic reads as one cohesive story.", photo: "assets/media/services/lifestyle-world-building.jpg" }
       ]
     },
     products: {
       heading: 'From shelf to screen.',
       note: "Per-shoot and catalogue pricing. Packages tailored to the range.",
       items: [
-        { name: "Packaging &amp; Products",     desc: "Clean, considered product shots that hold up on a shelf and on a screen." },
-        { name: "Catalogue &amp; E-commerce",   desc: "Consistent, high-volume imagery built for a store that needs to scale." },
-        { name: "Campaign &amp; Hero",          desc: "Statement frames for launches, landing pages, and the top of the funnel." },
-        { name: "Social Content",               desc: "Reels and stills shot in batches so your feed is never running on empty." }
+        { name: "Packaging &amp; Products",     desc: "Clean, considered product shots that hold up on a shelf and on a screen.", photo: "assets/media/services/products-packaging.jpg" },
+        { name: "Catalogue &amp; E-commerce",   desc: "Consistent, high-volume imagery built for a store that needs to scale.", photo: "assets/media/services/products-catalogue.jpg" },
+        { name: "Campaign &amp; Hero",          desc: "Statement frames for launches, landing pages, and the top of the funnel.", photo: "assets/media/services/products-campaign.jpg" },
+        { name: "Social Content",               desc: "Reels and stills shot in batches so your feed is never running on empty.", photo: "assets/media/services/products-social.jpg" }
       ]
     }
   },
@@ -803,11 +804,11 @@ window.EF = {
     filmstrip: [
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02835.jpg",
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02801.jpg",
-      "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02817.jpg",
+      "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02820.jpg",
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02788.jpg",
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02840.jpg",
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02765.jpg",
-      "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02810.jpg",
+      "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02795.jpg",
       "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02823.jpg"
     ],
     collections: [
@@ -824,20 +825,15 @@ window.EF = {
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02765.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02772.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02781.jpg" },
-          { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02770.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02785.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02795.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02804.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02797.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02820.jpg" },
-          { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02806.jpg" },
-          { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02831.jpg" },
-          { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02810.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02823.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02776.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02840.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02835.jpg" },
-          { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02817.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02801.jpg" },
           { type: "photo", src: "assets/media/lifestyle/Photos/Arti%20Sonthalia/DSC02788.jpg" }
         ]
