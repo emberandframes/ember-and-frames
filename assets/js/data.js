@@ -77,7 +77,8 @@ window.EF = {
       { line: "Food &amp; Beverage", names: ["Con\u00e7u", "R\u00fc Craft Bar", "Kin-R\u00fc", "Tai Tai", "Lunar Cafe"] },
       { line: "Interiors &amp; Architecture", names: ["IRA Moonglade", "Studio 512"] },
       { line: "Events", names: ["The Yolo Summit by The Premia Academy", "PVNS Rohit", "Festival of Play", "You Can Sit With Us", "The Local Train"] },
-      { line: "Lifestyle", names: ["Arti Sonthalia", "Koh Foods"] }
+      { line: "Lifestyle", names: ["Arti Sonthalia", "Koh Foods"] },
+      { line: "Products", names: ["Bhima Jewels"] }
     ],
     collabs: [
       { line: "Events", names: ["Pujo on the Barge"] },
@@ -595,7 +596,7 @@ window.EF = {
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06405.jpg" },
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06357.jpg" },
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06523.jpg" },
-          { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06365.jpg" },
+          { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06363.jpg" },
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06436.jpg" },
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06354.jpg" },
           { type: "photo", src: "assets/media/events/Photos/Pujo%20on%20the%20Barge/DSC06497.jpg" },
@@ -860,16 +861,44 @@ window.EF = {
      ===================================================================== */
   hospitality: {
     filmstrip: [
+      "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09912.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07092.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC06921.jpg",
+      "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09793.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07108.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07104.jpg",
+      "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00132.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07051.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07068.jpg",
+      "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09957.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC06916.jpg",
       "assets/media/hospitality/Photos/The%20Ivara/DSC07025.jpg"
     ],
     collections: [
+      {
+        title: "Maya Farm Stay",
+        added: "2026-12-24",
+        alt: "Maya Farm Stay and Tipeshwar safari photography",
+        brief: "Maya Farm Stay sits beside Tipeshwar Wildlife Sanctuary in Maharashtra, and a day there starts with a safari. We wanted the pictures to show the whole trip, from the forest at first light to the farm you come back to after dark.",
+        vision: "The gallery follows a guest's day. The sun comes up through bare branches, a jeep waits behind wild dogs on the track, and by noon you are back in a cool room with a tiger on the wall. After dark the garden lights come on under the trees.",
+        items: [
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09912.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00132.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00214.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00195.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00225.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00142.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00212.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00165.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09957.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00130.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00145.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09856.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00210.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC00159.jpg" },
+          { type: "photo", src: "assets/media/hospitality/Photos/Maya%20Farm%20Stay/DSC09793.jpg" }
+        ]
+      },
       {
         title: "The Ivara",
         brief: "The Ivara is a retreat in Barajaguli, 50 minutes from Calcutta, that began as the family's bagan bari and grew into three cottages and eight rooms. We went during Pujo as a brand collaboration. The brief we set ourselves was to show a city fresh from the loudest week of its year what a quiet weekend there feels like.",
@@ -964,11 +993,17 @@ window.EF = {
      ===================================================================== */
   products: {
     filmstrip: [
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01209.jpg",
       "assets/media/products/Photos/Numour/DSC05017.jpg",
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01038.jpg",
       "assets/media/products/Photos/Numour/DSC00340.jpg",
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01204.jpg",
       "assets/media/products/Photos/Numour/DSC00137.jpg",
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01205.jpg",
       "assets/media/products/Photos/Numour/DSC05488.jpg",
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01034.jpg",
       "assets/media/products/Photos/Numour/DSC00153.jpg",
+      "assets/media/products/Photos/Bhima%20Jewels/DSC01200.jpg",
       "assets/media/products/Photos/Numour/DSC05057.jpg",
       "assets/media/products/Photos/Numour/DSC09979.jpg",
       "assets/media/products/Photos/Numour/DSC00090.jpg",
@@ -977,6 +1012,44 @@ window.EF = {
       "assets/media/products/Photos/Numour/DSC00110.jpg"
     ],
     collections: [
+      {
+        title: "Bhima Jewels",
+        added: "2026-12-23",
+        alt: "Bhima Jewels campaign photography",
+        brief: "Bhima Jewels wanted campaign pictures that feel like the occasions their jewellery is worn to. We shot it worn outdoors in the afternoon light, then built a candlelit set for the evening.",
+        vision: "In daylight we kept the frame close to each piece and the person wearing it, with silk saris and jasmine around the gold. After dark the candles and a silk runner set a warm, low light, and each necklace got its own bust so the detail in the stones and beads could carry the frame.",
+        items: [
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01209.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01038.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01204.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01205.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01195.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01186.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01030.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01055.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01200.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01021.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01008.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01026.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01207.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01182.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01019.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01048.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01034.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01012.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01052.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01024.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01187.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01044.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01180.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01202.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01033.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01011.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01184.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01037.jpg" },
+          { type: "photo", src: "assets/media/products/Photos/Bhima%20Jewels/DSC01185.jpg" }
+        ]
+      },
       {
         title: "Numour",
         brief: "We ordered a few products from Numour to try their skincare range: the Collagen Bombshell with its red LED sonic massager, Damn Dewy, the Collagen Barrier and Dewy Mist &amp; Go sunscreens, and the Lit Happens serum. With a free day at home, we wanted to shoot them our way.",

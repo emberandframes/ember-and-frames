@@ -849,7 +849,7 @@ body[data-page="products"] .grid .item.torch:hover .mask { opacity: 1; }
 }
 
 /* --- Film Sprocket Pan. Ember filmstrips: charcoal reel panel that hugs
-   the frames with terracotta sprocket perforations on the top AND bottom
+   the frames with ember sprocket perforations on the top AND bottom
    edges (symmetric, thin). The nav buttons sit below the reel on the section
    background, unchanged. The sprocket graphic is static (always on); the
    continuous projector pan (JS) needs motion-on. --- */
@@ -858,7 +858,7 @@ body[data-page="products"] .grid .item.torch:hover .mask { opacity: 1; }
 .filmstrip-reel::before, .filmstrip-reel::after {
   content: ""; position: absolute; left: 0; right: 0; height: 15px; z-index: 2; pointer-events: none;
   background-color: var(--charcoal);
-  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(176,92,58,0.8) 6px 22px, transparent 22px 28px);
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, var(--ember) 6px 22px, transparent 22px 28px);
   background-size: 100% 8px; background-position: center; background-repeat: no-repeat;
 }
 .filmstrip-reel::before { top: 0; }
